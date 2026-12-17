@@ -1,0 +1,73 @@
+name: chicago-safety
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: road
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-chicago_local_only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d road"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  init-volumes:
+    image: busybox:1.37
+    command: ["sh", "-ec", "chown 65532:65532 /objects && chown 10001:10001 /work"]
+    volumes:
+      - objects:/objects
+      - lake:/work
+
+  minio:
+    image: ${MINIO_IMAGE:-chainguard/minio@sha256:28f164c066f5ed71e8735361910308da83c38782dd239e9a1218f515063a4f9c}
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: chicago
+      MINIO_ROOT_PASSWORD: ${S3_PASSWORD:-local_chicago_objects}
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    volumes:
+      - objects:/data
+    ports:
+      - "127.0.0.1:${CONSOLE_PORT:-19001}:9001"
+    restart: unless-stopped
+
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://analyst:${DB_PASSWORD:-chicago_local_only}@postgres:5432/road
+      S3_ENDPOINT: http://minio:9000
+      S3_USER: chicago
+      S3_PASSWORD: ${S3_PASSWORD:-local_chicago_objects}
+      POLL_SECONDS: ${POLL_SECONDS:-30}
+      DUCKDB_MEMORY: ${DUCKDB_MEMORY:-1400MB}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    volumes:
+      - lake:/app/work
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    volumes:
+      - lake:/app/work:ro
+    depends_on:
+      worker:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  objects:
+  lake:

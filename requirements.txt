@@ -1,0 +1,7 @@
+boto3==1.45.1
+duckdb==2.0.1
+pandas==2.2.3
+plotly==7.2.0
+psycopg[binary]==3.3.10
+requests==2.34.2
+streamlit==1.68.0

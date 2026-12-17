@@ -1,0 +1,43 @@
+# Version control, editor files and documentation
+.git
+.github
+.gitignore
+.gitattributes
+.vscode
+.idea
+docs
+README.md
+**/.DS_Store
+**/._*
+
+# Local credentials and overrides
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/.aws
+.streamlit/secrets.toml
+
+# Local environments and generated data
+.venv
+venv
+env
+.conda
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+work
+work-snapshots
+snapshots
+*.zip
+*.tar.gz
+*.log
+*.sqlite*
+*.duckdb*
+build
+dist

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name":"Preview dashboards with bundled Gold data",
+      "type":"debugpy",
+      "request":"launch",
+      "module":"streamlit",
+      "args":["run","app.py","--server.address=127.0.0.1","--server.port=8502"],
+      "env":{"PREVIEW":"1"},
+      "console":"integratedTerminal"
+    }
+  ]
+}

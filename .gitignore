@@ -1,0 +1,50 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+.aws/
+.netrc
+
+# Python environments, bytecode, test results and build outputs
+.venv/
+venv/
+env/
+.conda/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Runtime data. Keep the public inputs in data/ and validation evidence in docs/.
+work/
+work-snapshots/
+snapshots/
+*.sqlite*
+*.duckdb*
+*.log
+*.zip
+*.tar.gz
+
+# Local OS and editor files. Share the portable VS Code tasks only.
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+*.swp
+.ipynb_checkpoints/

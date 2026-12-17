@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "people": 1089114,
+    "vehicles": 1015874
+  },
+  "end_exclusive": "2026-01-01",
+  "fields": {
+    "people": "person_id,crash_record_id,crash_date,person_type,vehicle_id,age,injury_classification,safety_equipment",
+    "vehicles": "crash_unit_id,crash_record_id,crash_date,unit_type,vehicle_id,vehicle_type,maneuver"
+  },
+  "prepared_utc": "2026-12-16T14:52:33+00:00",
+  "publisher": "City of Chicago / Chicago Police Department",
+  "sha256": {
+    "keys.parquet": "100f6dfda40a251f61c2c67ed32865ea1d0630ea256f18513d6461af099ae5da",
+    "people.parquet": "cd9e4f0b8d3c105d0821331b1b40a8b4023d172bf06d5e1e54b41aef20f24bcd",
+    "vehicles.parquet": "7652b1885b5233beaa420d582aeb9404ab7823ddff14c7338e59b6d8313059f8"
+  },
+  "source_ids": {
+    "people": "u6pd-qa9d",
+    "vehicles": "68nd-jvt3"
+  },
+  "start": "2021-07-01"
+}

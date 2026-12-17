@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Start Chicago project","type":"shell","command":"docker compose up --build -d","problemMatcher":[],"group":{"kind":"build","isDefault":true}},
+    {"label":"Pipeline metrics","type":"shell","command":"docker compose exec worker python -m pipeline status","problemMatcher":[]},
+    {"label":"Add 1,000 real people","type":"shell","command":"docker compose exec worker python -m pipeline demo people","problemMatcher":[]},
+    {"label":"Add 1,000 real vehicles","type":"shell","command":"docker compose exec worker python -m pipeline demo vehicles","problemMatcher":[]},
+    {"label":"Run tests","type":"shell","command":"docker compose exec worker python -m unittest discover -s tests -v","problemMatcher":[]},
+    {"label":"Stop Chicago project","type":"shell","command":"docker compose down","problemMatcher":[]}
+  ]
+}
