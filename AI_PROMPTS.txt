@@ -1,0 +1,80 @@
+Chicago Road Safety Analytics
+AI Assistance – ChatGPT Prompts
+Anurag Voosa | Data Engineering
+
+These 16 examples summarize project tasks and troubleshooting scenarios.
+I reconstructed the wording for this document. The examples are not a chat transcript.
+
+01. Dataset understanding
+I have provided two datasets from the Chicago Data Portal, Traffic Crashes – Vehicles
+and Traffic Crashes – People. Can you explain their structure and how to connect them?
+
+02. Identifying business objectives
+Based on the datasets I provided, can you suggest two measurable business objectives?
+I want to focus on vehicle safety and road user vulnerability.
+
+03. Architecture planning
+I want to use PostgreSQL and MinIO for my project. How should I organize the
+Bronze, Silver and Gold layers, and what happens to the data in each layer?
+
+04. Data ingestion
+I am stuck loading more than one million vehicle records into PostgreSQL.
+How can I load them efficiently without using too much memory?
+
+05. Data integration
+When I join people to vehicles, a car with three occupants appears three times.
+How can I count that car once and still include all three people in the injury rate?
+
+06. Data cleaning
+I found negative ages and some missing fields in the People dataset.
+Which records should I quarantine, and how can I track the reason for each rejection?
+
+07. Duplicate handling
+I uploaded the same file twice into MinIO and got a 49.98% duplication warning.
+How can I check that the dashboard still counts each valid person only once?
+
+08. Schema changes
+What happens if a new column appears or a required column disappears?
+How can I handle extra fields and keep the last valid dashboard if a batch fails?
+
+09. Automatic dashboard updates
+I want the dashboard to update when I add data to PostgreSQL or MinIO.
+How can I detect changes and refresh the results without restarting the pipeline?
+
+10. Database connection failure
+I stopped PostgreSQL, and the worker says it cannot resolve the host 'postgres'.
+I restarted the container. How can I tell whether the worker recovered automatically?
+
+11. Dashboard improvements
+My dashboard looks too complicated. Can you simplify it into two views with three
+charts each, useful filters and clear labels? Please avoid donut charts and heatmaps.
+
+12. Monitoring and observability
+I want to track duplicate rates, invalid records, execution time and pipeline failures.
+How can I check these metrics separately from the two business dashboards?
+
+13. Python environment issues
+My project runs in Docker, but VS Code cannot find DuckDB, Streamlit or Pandas.
+I am stuck here. How do I check which Python environment VS Code is using?
+
+14. Testing and validation
+I have implemented my pipeline, but I am unsure how to test failure scenarios.
+Can you help me test duplicate files, schema changes and database outages?
+
+15. Understanding pipeline results
+MinIO contains 1,084,114 people records, but the dashboard shows 1,084,112.
+How can I trace the two excluded records and find out why they were rejected?
+
+16. Project documentation
+Can you help me write a README that my professor can use to run the project?
+Include the objectives, data sources, architecture, setup steps and tests.
+
+AI usage declaration
+I provided the two datasets used in this project. The Chicago Police Department
+publishes the original records through the City of Chicago Data Portal.
+
+I used ChatGPT (OpenAI) for architecture planning, code generation, SQL queries,
+troubleshooting, dashboard design, testing guidance and documentation.
+
+I ran the project locally, tested failure scenarios, verified dashboard updates
+and reviewed the pipeline results.
